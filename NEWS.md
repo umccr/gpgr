@@ -1,3 +1,11 @@
+# gpgr 2.2.13
+
+- :star: display hypermutated flag and PCGR annotation filter in the cancer report ([gpgr#105](https://github.com/umccr/gpgr/pull/105))
+  - read `is_hypermutated` directly from the bolt variant counts JSON instead of the indirect `sage`/`annotated` divergence proxy
+  - map `filtering_type` from the counts JSON to a readable label in the new "PCGR annotation filter" row
+  - rename the "Hypermutated" row to "Hypermutated flag"
+- :wrench: remove the CHORD section and help text from the cancer report ([gpgr#106](https://github.com/umccr/gpgr/pull/106))
+
 # gpgr 2.2.12
 
 - :bug: restore hypermutated cancer report logic for current released sash/Bolt behavior.
