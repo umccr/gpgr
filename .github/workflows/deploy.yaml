@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - release-v2.2.13
 env:
   atoken: ${{ secrets.ANACONDA_UPLOAD_TOKEN }}
   recipe_path: conda/recipe
@@ -14,7 +15,7 @@ env:
 
 jobs:
   condarise-dockerise-document:
-    # When merging to main and the commit message starts with 'Bump version:'
+    # When the head commit message starts with 'Bump version:'
     if: ${{ startsWith(github.event.head_commit.message, 'Bump version:') }}
     name: Conda Docker Docs
     runs-on: ubuntu-latest
@@ -53,6 +54,7 @@ jobs:
           git push
 
       - name: 🌐 Website publish
+        if: github.ref == 'refs/heads/main'
         run: |
           micromamba env create -n pkgdownenv -f ${env_yaml_path}/pkgdown.yaml
           micromamba activate pkgdownenv
