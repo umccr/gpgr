@@ -15,8 +15,8 @@ env:
 
 jobs:
   condarise-dockerise-document:
-    # When the head commit message starts with 'Bump version:'
-    if: ${{ startsWith(github.event.head_commit.message, 'Bump version:') }}
+    # When the branch is release-v2.2.13 or the head commit starts with 'Bump version:'
+    if: ${{ github.ref == 'refs/heads/release-v2.2.13' || startsWith(github.event.head_commit.message, 'Bump version:') }}
     name: Conda Docker Docs
     runs-on: ubuntu-latest
     defaults:
